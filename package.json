@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"Anonymous one-to-one text chat for KUET students. No account, no profile, no camera.","engines":{"node":">=20"},"name":"kuet-strangers","private":true,"scripts":{"dev":"node --watch server.js","start":"node server.js","test":"node --test test/integration.test.mjs"},"type":"commonjs","version":"1.0.0"}
