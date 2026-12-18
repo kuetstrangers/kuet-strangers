@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KUET Strangers — নাম নয়, কথাই পরিচয়</title>
+<meta name="description" content="KUET students-der jonno anonymous one-to-one text chat. No account, no profile, no camera. Sudhu kotha.">
+<meta name="theme-color" content="#071a1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='20' cy='38' r='11' fill='%23b8f135'/%3E%3Ccircle cx='45' cy='24' r='11' fill='%23ffb454'/%3E%3Cpath d='M27 31 Q34 18 40 25' stroke='%23eafff3' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" id="brandHome" aria-label="KUET Strangers home">
+    <span class="brand-mark" aria-hidden="true"><i class="dot dot-a"></i><i class="dot dot-b"></i><svg viewBox="0 0 44 28"><path d="M10 20 Q22 2 34 10"/></svg></span>
+    <span class="brand-text"><strong>KUET</strong><em>strangers</em></span>
+  </a>
+  <div class="top-actions">
+    <span class="online-pill" title="Ekhon online"><i class="pulse"></i><b id="onlineCount">–</b>&nbsp;online</span>
+    <button class="icon-btn" id="friendsBtn" title="Bondhura" aria-label="Bondhura">👥<span class="badge hidden" id="friendBadge"></span></button>
+    <button class="icon-btn" id="savedBtn" title="Save kora chat" aria-label="Save kora chat">🔖</button>
+    <button class="icon-btn" id="themeBtn" title="Dark / light mode" aria-label="Theme bodlao">🌙</button>
+    <button class="icon-btn" id="helpBtn" title="Safety o help" aria-label="Safety o help">?</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">KHULNA • CAMPUS • ANONYMOUS</p>
+        <h1>নাম নয়,<br><span class="grad">কথাই পরিচয়।</span></h1>
+        <p class="lede">KUET-er ekjon random manusher sathe 1-to-1 text chat. Account nai, profile nai, camera nai — sudhu tumi, ekjon stranger, ar ekta notun kotha.</p>
+        <ul class="trust-row">
+          <li>✓ No signup</li><li>✓ No photo / video</li><li>✓ Chat save hoy na</li><li>✓ Bangla + English</li>
+        </ul>
+        <div class="orbit-card" aria-hidden="true">
+          <div class="orbit"><span class="planet p1"></span><span class="planet p2"></span><span class="planet p3"></span><span class="core">?</span></div>
+          <p>Prottek match ekta chhoto surprise.<br><small>Hall, department, naam — kichui jana lagbe na.</small></p>
+        </div>
+      </div>
+
+      <div class="start-card glass">
+        <h2>Kar sathe kotha bolte chao?</h2>
+        <p class="label">Mood bachai koro</p>
+        <div class="mood-grid" id="moodGrid" role="radiogroup" aria-label="Mood">
+          <button class="mood selected" data-mood="anything">✨<b>Anything</b><small>ja hok</small></button>
+          <button class="mood" data-mood="small-talk">☕<b>Small talk</b><small>halka adda</small></button>
+          <button class="mood" data-mood="deep-talk">🌌<b>Deep talk</b><small>moner kotha</small></button>
+          <button class="mood" data-mood="fun">🎈<b>Just for fun</b><small>hashi moja</small></button>
+        </div>
+        <p class="label">Interest <span class="hint">(3–6 ta bachle ek-i interest-er manush khujbo, na bachleo cholbe)</span></p>
+        <div class="chips" id="interestChips"></div>
+        <p class="interest-count" id="interestCount">0 / 6 selected</p>
+        <button class="cta" id="startBtn">Start chatting <span>→</span></button>
+        <p class="fineprint">18+ only. Start korlei tumi rules mene niccho. Number, link ba social ID share kora jabe na — system block kore dibe.</p>
+        <div class="live-strip">
+          <span><b id="statOnline">–</b> online</span>
+          <span><b id="statWaiting">–</b> waiting</span>
+          <span><b id="statChatting">–</b> chatting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <article><span>🎭</span><h3>Puro anonymous</h3><p>Naam, chhobi, number — kichui lagbe na. Tumi sudhu tomar kotha.</p></article>
+      <article><span>🧭</span><h3>Interest match</h3><p>Coding, music, football… ek-i pochonder manush age khujbo, tarpor random.</p></article>
+      <article><span>🛡️</span><h3>Safety first</h3><p>Phone/link auto-block, report &amp; block, ar rude kothay warning theke ban.</p></article>
+      <article><span>💚</span><h3>Stranger theke bondhu</h3><p>Bhalo kotha hole duijonei chaile bondhu hishebe save kore pore abar chat.</p></article>
+    </div>
+    <footer class="site-footer">
+      <p><b>KUET Strangers</b> dating site na — sudhu bhodro, friendly kothar jayga. Stranger-ke taka dio na, eka dekha korte jeo na. Bipode porle Bangladesh emergency: <b>999</b>.</p>
+    </footer>
+  </section>
+
+  <!-- ============ SEARCHING ============ -->
+  <section id="view-search" class="view hidden">
+    <div class="search-wrap glass">
+      <div class="radar" aria-hidden="true"><span></span><span></span><span></span><i class="radar-dot d1"></i><i class="radar-dot d2"></i><b>?</b></div>
+      <h2 id="searchTitle">Tomar stranger khujchi…</h2>
+      <p id="searchSub">Ek-i mood / interest-er kauke pele age connect korbo.</p>
+      <p class="search-meta" id="searchMeta"></p>
+      <button class="ghost-btn" id="cancelSearchBtn">Cancel</button>
+    </div>
+  </section>
+
+  <!-- ============ CHAT ============ -->
+  <section id="view-chat" class="view hidden">
+    <div class="chat-shell glass">
+      <div class="chat-head">
+        <div class="stranger-id">
+          <span class="avatar-orb" id="strangerOrb">?</span>
+          <div>
+            <b id="strangerName">Stranger</b>
+            <small id="strangerMeta">KUET • anonymous</small>
+          </div>
+        </div>
+        <div class="chat-head-actions">
+          <button class="small-btn" id="saveChatBtn" title="Ei phone-e save koro">🔖 Save</button>
+          <div class="menu-wrap">
+            <button class="icon-btn" id="chatMenuBtn" aria-label="Chat menu">⋯</button>
+            <div class="dropdown hidden" id="chatMenu">
+              <button data-action="save">Save chat on this phone</button>
+              <button data-action="report">Report stranger</button>
+              <button data-action="block">Block</button>
+              <button data-action="end">End chat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="shared-bar hidden" id="sharedBar"></div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="typing hidden" id="typingRow"><span></span><span></span><span></span> Stranger likhche…</div>
+      <div class="friend-offer hidden" id="friendOffer">
+        <div><b>Ar stranger na?</b><p>Duijonei chaile bondhu hishebe save kore pore abar kotha bolte parba. Naam/number share hobe na.</p></div>
+        <div class="row-btns"><button class="mini-cta" id="friendYes">Hya, bondhu hok</button><button class="ghost-btn" id="friendNo">Na, thak</button></div>
+      </div>
+      <form class="composer" id="composer">
+        <button type="button" class="next-btn" id="nextBtn" title="Notun stranger (duibar tap)">Next</button>
+        <textarea id="messageInput" rows="1" maxlength="1000" placeholder="Bangla ba English-e likho…" aria-label="Message"></textarea>
+        <button type="submit" class="send-btn" id="sendBtn" aria-label="Pathao">➤</button>
+      </form>
+      <p class="composer-hint">Enter = pathao • Shift+Enter = notun line • Number/link pathale block hobe</p>
+    </div>
+  </section>
+
+  <!-- ============ ENDED ============ -->
+  <section id="view-ended" class="view hidden">
+    <div class="ended-wrap glass">
+      <div class="ended-orb">👋</div>
+      <h2 id="endedTitle">Chat shesh</h2>
+      <p id="endedSub">Bhalo kotha hoyechilo?</p>
+      <div class="ended-actions">
+        <button class="cta" id="newStrangerBtn">Notun stranger khujo →</button>
+        <button class="ghost-btn hidden" id="talkAgainBtn">Abar oi manushtari sathe <span id="talkAgainTimer"></span></button>
+        <div class="row-btns center">
+          <button class="ghost-btn" id="saveEndedBtn">🔖 Chat save koro</button>
+          <button class="ghost-btn" id="homeBtn">Home</button>
+        </div>
+      </div>
+      <p class="fineprint">Save korle chat sudhu tomar phone-e thakbe, 24 ghonta por nijei muche jabe. Stranger jante parbe na.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MODALS / DRAWERS ============ -->
+<div class="overlay hidden" id="overlay"></div>
+
+<div class="modal hidden" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <h2 id="rulesTitle">Shuru korar age 30 second</h2>
+  <ul class="rules-list">
+    <li>🎂 Tumi <b>18+</b> ebong bhodro bhabe kotha bolba.</li>
+    <li>🚫 Number, link, social ID, hall/address share korba na.</li>
+    <li>💸 Taka chaowa, ads, spam — ekdom na.</li>
+    <li>🙅 Rude ba sexual kotha bolle warning, tarpor ban.</li>
+    <li>🛡️ Khub kharap lagle <b>Report</b> koro — chat-ta review hobe.</li>
+  </ul>
+  <label class="check-row"><input type="checkbox" id="ageCheck"> Ami 18+ ebong rules mene nicchi</label>
+  <div class="row-btns">
+    <button class="cta grow" id="confirmStartBtn" disabled>Bujhlam, start koro</button>
+    <button class="ghost-btn" data-close>Cancel</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="reportModal" role="dialog" aria-modal="true">
+  <h2>Report stranger</h2>
+  <p class="muted">Report korle chat shesh hobe ebong sesh 50-ta message review-er jonno jabe. Tomar porichoy stranger pabe na.</p>
+  <div class="report-list" id="reportList"></div>
+  <button class="ghost-btn full" data-close>Cancel</button>
+</div>
+
+<div class="drawer hidden" id="friendsDrawer" aria-label="Bondhura">
+  <div class="drawer-head"><h2>👥 Bondhura</h2><button class="icon-btn" data-close>✕</button></div>
+  <p class="muted">Bondhuder naam sudhu tomar phone-e thake. Online thakle invite pathate parba.</p>
+  <div id="friendsList" class="list"></div>
+  <hr>
+  <h3>Backup code</h3>
+  <p class="muted">Phone bodlale bondhuder ferot pete ei code-ta gopone rekho. Kauke dio na.</p>
+  <div class="row-btns"><button class="ghost-btn grow" id="exportFriendsBtn">Code copy koro</button></div>
+  <textarea id="importFriendsText" rows="3" placeholder="Ager backup code ekhane paste koro"></textarea>
+  <button class="ghost-btn full" id="importFriendsBtn">Code diye ferot ano</button>
+</div>
+
+<div class="drawer hidden" id="savedDrawer" aria-label="Save kora chat">
+  <div class="drawer-head"><h2>🔖 Save kora chat</h2><button class="icon-btn" data-close>✕</button></div>
+  <p class="muted">Sudhu ei phone-e thake. Prottekta 24 ghonta por muche jay. Dine max 5-ta.</p>
+  <div id="savedList" class="list"></div>
+</div>
+
+<div class="modal hidden" id="savedViewModal" role="dialog" aria-modal="true">
+  <div class="drawer-head"><h2>Save kora chat</h2><button class="icon-btn" data-close>✕</button></div>
+  <div id="savedViewBody" class="saved-body"></div>
+  <button class="ghost-btn full" id="downloadSavedBtn">Text file hishebe download</button>
+</div>
+
+<div class="modal wide hidden" id="helpModal" role="dialog" aria-modal="true">
+  <div class="drawer-head"><h2>🛡️ Safety &amp; help</h2><button class="icon-btn" data-close>✕</button></div>
+  <div class="help-body">
+    <h3>Ki bhabe kaj kore?</h3>
+    <p>Start chaple system ekjon online stranger-er sathe connect kore. Mood/interest bachle age ek-i pochonder manush khuje, na pele random. <b>Next</b> duibar chaple notun stranger.</p>
+    <h3>Chat ki save hoy?</h3>
+    <p>Normal chat server-e save hoy na — duijone berolei muche jay. Sudhu report korle sesh 50 message review-er jonno rakha hoy. Tumi chaile nijer phone-e save korte paro.</p>
+    <h3>Nijeke safe rakho</h3>
+    <ul>
+      <li>Naam, department, hall, number, chhobi — taratari dio na.</li>
+      <li>Stranger-ke taka dio na, eka dekha korte jeo na.</li>
+      <li>Rude laglei Next ba Report — bujhiye bolar dayitto tomar na.</li>
+      <li>Bipode: <b>999</b> (Bangladesh emergency).</li>
+    </ul>
+    <h3>Eta ki dating site?</h3>
+    <p>Na. Eta sudhu friendly kothar jayga. Karo boyosh ba porichoy amra verify kori na — tai nijer buddhi diye cholo.</p>
+  </div>
+</div>
+
+<div class="modal hidden" id="inviteModal" role="dialog" aria-modal="true">
+  <h2>💚 Bondhu dakche</h2>
+  <p class="muted" id="inviteText">Tomar ek bondhu ekhon chat korte chache.</p>
+  <div class="row-btns">
+    <button class="cta grow" id="inviteAcceptBtn">Chat shuru koro</button>
+    <button class="ghost-btn" id="inviteDeclineBtn">Ekhon na</button>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
